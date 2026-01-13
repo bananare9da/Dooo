@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy 23rd Doudi 💖</title>
+
+<style>
+/* --- General --- */
+body {
+    margin: 0;
+    padding: 0;
+    background: radial-gradient(circle at top, #1a1a2e, #000);
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    overflow: hidden;
+}
+
+.container {
+    position: relative;
+    z-index: 2;
+    padding: 20px;
+    margin-top: 20px;
+}
+
+/* --- Image --- */
+img {
+    width: 80%;
+    max-width: 300px;
+    border-radius: 20px;
+    box-shadow: 0 0 20px rgba(255,255,255,0.4);
+    margin-bottom: 20px;
+}
+
+/* --- Candles --- */
+.cake {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 20px auto;
+    max-width: 280px;
+}
+
+.candle {
+    width: 10px;
+    height: 40px;
+    background: linear-gradient(#ffb703, #fb8500);
+    border-radius: 3px;
+    position: relative;
+}
+
+.flame {
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 10px;
+    height: 14px;
+    background: radial-gradient(circle, #ffd166, #ff8800);
+    border-radius: 50% 50% 50% 50%;
+    animation: flicker 0.2s infinite alternate;
+    box-shadow: 0 0 10px rgba(255,200,100,0.9);
+}
+
+@keyframes flicker {
+    from { transform: translateX(-50%) scale(1); opacity: 0.9; }
+    to { transform: translateX(-50%) scale(1.15); opacity: 1; }
+}
+
+/* --- Countdown --- */
+.countdown {
+    font-size: 2em;
+    margin: 20px 0;
+    font-weight: bold;
+    color: #ff758c;
+    animation: pop 1s infinite alternate;
+}
+
+@keyframes pop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.3); }
+    100% { transform: scale(1); }
+}
+
+/* --- Buttons --- */
+button, a.button-link {
+    display: inline-block;
+    margin: 10px;
+    background: #ff4d6d;
+    color: white;
+    border: none;
+    padding: 15px 25px;
+    font-size: 18px;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(255,77,109,0.6);
+    text-decoration: none;
+}
+
+/* --- Sparkles --- */
+.sparkle {
+    position: fixed;
+    width: 6px;
+    height: 6px;
+    background: white;
+    border-radius: 50%;
+    opacity: 0.8;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    from { transform: translateY(-10px); }
+    to { transform: translateY(110vh); }
+}
+
+/* --- Personal message --- */
+.personal-message {
+    font-size: 16px;
+    line-height: 1.6;
+    margin: 20px auto;
+    max-width: 500px;
+    background: rgba(0,0,0,0.3);
+    padding: 15px;
+    border-radius: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Main picture -->
+    <img src="Us.jpg" alt="Us 💕">
+
+    <!-- 23 Candles -->
+    <div class="cake" id="cake"></div>
+
+    <!-- Countdown -->
+    <div class="countdown">23</div>
+
+    <!-- Personal message -->
+    <div class="personal-message">
+        Since we cannot meet, this is my virtual gift to you.<br>
+        I wanted something physical,<br>
+        but this is what I could give without holding back.<br>
+        Every year matters.<br>
+        So do you. ;)
+    </div>
+
+    <!-- Music button -->
+    <button onclick="playMusic()">💖 Tap to play music 💖</button>
+
+    <!-- Virtual gifts -->
+    <div>
+        <a class="button-link" href="https://docs.google.com/document/d/1Lt8xaQHEnwsDcisuQUpw1Koa3Ix7w3FZJg90FKUZ6lc/edit?usp=drivesdk" target="_blank">Open my virtual gift 💌</a>
+        <a class="button-link" href="https://amapof.us/map?mou=c2de91a8-aa47-4f8b-9224-ab949def7dfd" target="_blank">The beginning of a story 🌌</a>
+        <a class="button-link" href="secret.html">A secret only for you 🔐</a>
+    </div>
+
+</div>
+
+<audio id="music" src="birthday.mp3"></audio>
+
+<script>
+/* Play music */
+function playMusic() {
+    document.getElementById("music").play();
+}
+
+/* Sparkles animation */
+function createSparkle() {
+    const sparkle = document.createElement("div");
+    sparkle.className = "sparkle";
+    sparkle.style.left = Math.random() * 100 + "vw";
+    sparkle.style.animationDuration = (3 + Math.random() * 5) + "s";
+    document.body.appendChild(sparkle);
+    setTimeout(() => sparkle.remove(), 8000);
+}
+setInterval(createSparkle, 200);
+
+/* 23 candles */
+const cake = document.getElementById("cake");
+for (let i = 0; i < 23; i++) {
+    const candle = document.createElement("div");
+    candle.className = "candle";
+    const flame = document.createElement("div");
+    flame.className = "flame";
+    candle.appendChild(flame);
+    cake.appendChild(candle);
+}
+</script>
+
+</body>
+</html>
